@@ -23,6 +23,42 @@ const CATALOG = {
     originalPrice: 6000,
     price: 5000,
   },
+  9101: {
+    id: 9101,
+    name: "তাজা লাল শাক (১ আঁটি)",
+    originalPrice: 40,
+    price: 30,
+  },
+  9102: {
+    id: 9102,
+    name: "তাজা পালং শাক (১ আঁটি)",
+    originalPrice: 50,
+    price: 40,
+  },
+  9103: {
+    id: 9103,
+    name: "কচি দেশি লাউ (১ পিস)",
+    originalPrice: 80,
+    price: 65,
+  },
+  9104: {
+    id: 9104,
+    name: "পাকা দেশি টমেটো (১ কেজি)",
+    originalPrice: 90,
+    price: 70,
+  },
+  9105: {
+    id: 9105,
+    name: "তাজা বেগুন (১ কেজি)",
+    originalPrice: 75,
+    price: 60,
+  },
+  9106: {
+    id: 9106,
+    name: "কাঁচা মরিচ ও ধনেপাতা (২৫০ গ্রাম)",
+    originalPrice: 60,
+    price: 45,
+  },
 };
 
 const SHIPPING_OPTIONS = {

@@ -1,0 +1,324 @@
+/* ==========================================================
+   DHOK — TOP FRESH VEGETABLES (তাজা শাকসবজি) SECTION
+   ========================================================== */
+
+.dhok-veggies-section {
+  background: linear-gradient(180deg, #EFFAF2 0%, #F7FCF8 55%, #FCF1E5 100%);
+  padding: clamp(22px, 3.8vw, 44px) 16px clamp(28px, 4vw, 48px);
+  font-family: "Anek Bangla", "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  color: #163020;
+  border-bottom: 1px solid rgba(22, 128, 60, 0.14);
+}
+
+.dhok-veggies-section *,
+.dhok-veggies-section *::before,
+.dhok-veggies-section *::after {
+  box-sizing: border-box;
+}
+
+.dhok-veggies-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.dhok-veggies-topbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.dhok-veggies-heading-block {
+  max-width: 640px;
+}
+
+.dhok-veggies-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(22, 128, 60, 0.12);
+  color: #146C34;
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.dhok-veggies-title {
+  margin: 0 0 6px;
+  font-size: clamp(24px, 3.6vw, 36px);
+  font-weight: 800;
+  color: #12291B;
+  line-height: 1.22;
+}
+
+.dhok-veggies-sub {
+  margin: 0;
+  font-size: 15.5px;
+  color: #3E5A47;
+  line-height: 1.5;
+}
+
+.dhok-veggies-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dhok-veg-filter {
+  border: 1.5px solid rgba(22, 128, 60, 0.28);
+  background: #FFFFFF;
+  color: #146C34;
+  padding: 7px 15px;
+  border-radius: 999px;
+  font-family: "Anek Bangla", "Hind Siliguri", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.dhok-veg-filter:hover {
+  border-color: #16803C;
+  background: #E8F8EE;
+}
+
+.dhok-veg-filter.is-active {
+  background: #16803C;
+  border-color: #16803C;
+  color: #FFFFFF;
+  box-shadow: 0 6px 14px rgba(22, 128, 60, 0.24);
+}
+
+.dhok-veggies-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dhok-veg-card {
+  background: #FFFFFF;
+  border: 1.5px solid rgba(22, 128, 60, 0.14);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 24px -16px rgba(18, 41, 27, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.dhok-veg-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(22, 128, 60, 0.42);
+  box-shadow: 0 16px 32px -18px rgba(22, 128, 60, 0.32);
+}
+
+.dhok-veg-card.is-in-cart {
+  border-color: #16803C;
+  box-shadow: 0 10px 24px -12px rgba(22, 128, 60, 0.34);
+}
+
+.dhok-veg-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #F4F9F5;
+  overflow: hidden;
+}
+
+.dhok-veg-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.dhok-veg-card:hover .dhok-veg-media img {
+  transform: scale(1.04);
+}
+
+.dhok-veg-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(22, 128, 60, 0.92);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.dhok-veg-body {
+  padding: 14px 15px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.dhok-veg-name-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dhok-veg-name {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: #12291B;
+  line-height: 1.3;
+}
+
+.dhok-veg-unit {
+  font-size: 13px;
+  font-weight: 600;
+  color: #5C7263;
+  white-space: nowrap;
+}
+
+.dhok-veg-desc {
+  margin: 0;
+  font-size: 13.5px;
+  color: #4D6655;
+  line-height: 1.45;
+  flex: 1;
+}
+
+.dhok-veg-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(22, 128, 60, 0.16);
+}
+
+.dhok-veg-price {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.dhok-veg-price-now {
+  font-size: 19px;
+  font-weight: 800;
+  color: #16803C;
+}
+
+.dhok-veg-price-old {
+  font-size: 13px;
+  color: #8A998E;
+  text-decoration: line-through;
+}
+
+.dhok-veg-add-btn {
+  border: none;
+  border-radius: 10px;
+  background: #16803C;
+  color: #FFFFFF;
+  padding: 8px 13px;
+  font-family: "Anek Bangla", "Hind Siliguri", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.16s ease, transform 0.12s ease;
+  white-space: nowrap;
+}
+
+.dhok-veg-add-btn:hover {
+  background: #10632D;
+  transform: translateY(-1px);
+}
+
+.dhok-veg-add-btn.is-added {
+  background: #FD3C01;
+}
+
+.dhok-veg-add-btn.is-added:hover {
+  background: #D93100;
+}
+
+.dhok-veggies-bottom-bar {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(22, 128, 60, 0.22);
+  border-radius: 14px;
+  padding: 12px 16px;
+}
+
+.dhok-veggies-cart-status {
+  font-size: 15px;
+  font-weight: 700;
+  color: #12291B;
+}
+
+.dhok-veggies-cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #FD3C01, #FF7A00);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(253, 60, 1, 0.24);
+  transition: transform 0.15s ease;
+}
+
+.dhok-veggies-cta-link:hover {
+  transform: translateY(-1px);
+}
+
+@media (max-width: 900px) {
+  .dhok-veggies-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .dhok-veggies-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .dhok-veg-body {
+    padding: 10px;
+    gap: 6px;
+  }
+
+  .dhok-veg-name {
+    font-size: 14.5px;
+  }
+
+  .dhok-veg-desc {
+    display: none;
+  }
+
+  .dhok-veg-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .dhok-veg-add-btn {
+    width: 100%;
+    text-align: center;
+    padding: 7px 8px;
+    font-size: 13px;
+  }
+}

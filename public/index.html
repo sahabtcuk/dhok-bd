@@ -16,11 +16,44 @@
     rel="stylesheet"
   />
 
+  <link rel="stylesheet" href="css/veggies.css" />
   <link rel="stylesheet" href="css/landing.css" />
   <link rel="stylesheet" href="css/schedule.css" />
   <link rel="stylesheet" href="css/checkout.css" />
 </head>
 <body>
+
+  <!-- ==========================================================
+       TOP FRESH VEGETABLES SECTION (তাজা শাকসবজি)
+       ========================================================== -->
+  <section id="fresh-veggies" class="dhok-veggies-section" aria-label="তাজা শাকসবজি">
+    <div class="dhok-veggies-wrap">
+      <div class="dhok-veggies-topbar">
+        <div class="dhok-veggies-heading-block">
+          <span class="dhok-veggies-pill">🥬 ১০০% তাজা ও ফরমালিনমুক্ত</span>
+          <h1 class="dhok-veggies-title">প্রতিদিনের তাজা শাকসবজি</h1>
+          <p class="dhok-veggies-sub">
+            সরাসরি খামার থেকে সংগ্রহ করা দেশি শাকসবজি — পছন্দের আইটেম বেছে নিন এবং সহজেই অর্ডার করুন।
+          </p>
+        </div>
+
+        <div class="dhok-veggies-controls" role="tablist" aria-label="Filter vegetables">
+          <button type="button" class="dhok-veg-filter is-active" data-category="all">সবগুলো</button>
+          <button type="button" class="dhok-veg-filter" data-category="shak">শাকপাতা</button>
+          <button type="button" class="dhok-veg-filter" data-category="shobji">তাজা সবজি</button>
+        </div>
+      </div>
+
+      <div id="dhok-veggies-grid" class="dhok-veggies-grid"></div>
+
+      <div class="dhok-veggies-bottom-bar">
+        <span id="dhok-veggies-cart-status" class="dhok-veggies-cart-status">
+          🧺 পছন্দের শাকসবজি সিলেক্ট করুন — নিচের ফর্ম থেকে একসাথে অর্ডার করতে পারবেন
+        </span>
+        <a href="#order1" class="dhok-veggies-cta-link">অর্ডার ফর্মে যান ↓</a>
+      </div>
+    </div>
+  </section>
 
 <!-- ==========================================================
          DHOK HERO SECTION
@@ -911,6 +944,7 @@
     </div>
   </div>
 
+  <script src="js/veggies.js" defer></script>
   <script src="js/landing.js" defer></script>
   <script src="js/schedule.js" defer></script>
   <script src="js/checkout.js" defer></script>

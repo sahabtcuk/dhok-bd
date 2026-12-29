@@ -94,7 +94,11 @@
   }
 
   function calculateTotals() {
-    const items = PRODUCTS.filter((p) => p.selected && p.qty > 0);
+    const extraVeggies =
+      typeof window.dhokGetSelectedVeggies === "function"
+        ? window.dhokGetSelectedVeggies()
+        : [];
+    const items = [...PRODUCTS.filter((p) => p.selected && p.qty > 0), ...extraVeggies];
     const subtotal = items.reduce((sum, p) => sum + p.price * p.qty, 0);
     const originalSubtotal = items.reduce((sum, p) => sum + p.originalPrice * p.qty, 0);
     const savings = Math.max(0, originalSubtotal - subtotal);
@@ -461,6 +465,8 @@
   if (printReceiptBtn) {
     printReceiptBtn.addEventListener("click", () => window.print());
   }
+
+  window.addEventListener("dhok:veggies-change", renderSummary);
 
   // Initial render
   renderProducts();
