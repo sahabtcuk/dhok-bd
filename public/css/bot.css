@@ -1,0 +1,636 @@
+/* ==========================================================
+   DHOK — SMART CHAT & VOICE ASSISTANT WIDGET
+   ========================================================== */
+
+.dhok-bot-root {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 9990;
+  font-family: "Anek Bangla", "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  color: #1F2937;
+}
+
+.dhok-bot-root *,
+.dhok-bot-root *::before,
+.dhok-bot-root *::after {
+  box-sizing: border-box;
+}
+
+/* Auto Greeting Pop-up Bubble */
+.dhok-bot-greeting {
+  position: absolute;
+  right: 0;
+  bottom: 76px;
+  width: 290px;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(253, 60, 1, 0.22);
+  border-radius: 16px 16px 4px 16px;
+  padding: 13px 34px 13px 14px;
+  box-shadow: 0 14px 36px rgba(36, 20, 10, 0.18);
+  font-size: 14px;
+  line-height: 1.5;
+  color: #24140A;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(12px) scale(0.96);
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.dhok-bot-greeting.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.dhok-bot-greeting strong {
+  color: #FD3C01;
+}
+
+.dhok-bot-greeting-close {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  color: #8F7B66;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.dhok-bot-greeting-close:hover {
+  background: #F3F4F6;
+  color: #1F2937;
+}
+
+/* Floating Launcher Button */
+.dhok-bot-launcher {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, #FD3C01 0%, #FF7A00 100%);
+  color: #FFFFFF;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 26px rgba(253, 60, 1, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dhok-bot-launcher:hover {
+  transform: scale(1.06);
+  box-shadow: 0 14px 32px rgba(253, 60, 1, 0.5);
+}
+
+.dhok-bot-launcher::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(253, 60, 1, 0.45);
+  animation: dhokBotPulse 2.2s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes dhokBotPulse {
+  0% { transform: scale(0.95); opacity: 0.9; }
+  100% { transform: scale(1.3); opacity: 0; }
+}
+
+.dhok-bot-launcher svg {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+}
+
+.dhok-bot-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #16803C;
+  color: #FFFFFF;
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #FFFFFF;
+}
+
+.dhok-bot-badge.is-hidden {
+  display: none;
+}
+
+/* Chat Window Panel */
+.dhok-bot-panel {
+  position: absolute;
+  right: 0;
+  bottom: 76px;
+  width: 370px;
+  max-width: calc(100vw - 24px);
+  height: 540px;
+  max-height: calc(100vh - 110px);
+  background: #FFFFFF;
+  border-radius: 20px;
+  border: 1.5px solid rgba(253, 60, 1, 0.18);
+  box-shadow: 0 22px 54px rgba(20, 12, 6, 0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(16px) scale(0.97);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.dhok-bot-panel.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* Header */
+.dhok-bot-header {
+  background: linear-gradient(135deg, #FD3C01 0%, #D92B00 100%);
+  color: #FFFFFF;
+  padding: 13px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dhok-bot-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.dhok-bot-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.dhok-bot-name {
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.dhok-bot-status {
+  font-size: 12px;
+  opacity: 0.92;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dhok-bot-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ADE80;
+  display: inline-block;
+}
+
+.dhok-bot-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dhok-bot-icon-btn {
+  border: none;
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  height: 32px;
+  min-width: 32px;
+  padding: 0 8px;
+  border-radius: 9px;
+  font-family: "Anek Bangla", "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: background-color 0.15s ease;
+}
+
+.dhok-bot-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.dhok-bot-icon-btn.is-active {
+  background: #FFFFFF;
+  color: #FD3C01;
+}
+
+/* Language & Voice Bar */
+.dhok-bot-subbar {
+  background: #FFF7EE;
+  border-bottom: 1px solid rgba(253, 60, 1, 0.12);
+  padding: 7px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #5C4632;
+}
+
+.dhok-bot-lang-switch {
+  display: inline-flex;
+  background: #FFFFFF;
+  border: 1px solid rgba(253, 60, 1, 0.22);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.dhok-bot-lang-btn {
+  border: none;
+  background: transparent;
+  color: #5C4632;
+  padding: 3px 10px;
+  font-family: "Anek Bangla", "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dhok-bot-lang-btn.is-active {
+  background: #FD3C01;
+  color: #FFFFFF;
+}
+
+.dhok-bot-call-pill {
+  border: 1px solid #16803C;
+  background: #ECFDF3;
+  color: #16803C;
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-family: "Anek Bangla", sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dhok-bot-call-pill:hover {
+  background: #16803C;
+  color: #FFFFFF;
+}
+
+/* Messages Stream */
+.dhok-bot-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 12px;
+  background: #FBF9F6;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dhok-msg-row {
+  display: flex;
+  flex-direction: column;
+  max-width: 86%;
+}
+
+.dhok-msg-row.is-bot {
+  align-self: flex-start;
+}
+
+.dhok-msg-row.is-user {
+  align-self: flex-end;
+}
+
+.dhok-msg-bubble {
+  padding: 10px 13px;
+  border-radius: 15px;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+.dhok-msg-row.is-bot .dhok-msg-bubble {
+  background: #FFFFFF;
+  color: #24140A;
+  border: 1px solid rgba(36, 20, 10, 0.08);
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.dhok-msg-row.is-user .dhok-msg-bubble {
+  background: linear-gradient(135deg, #FD3C01, #FF7000);
+  color: #FFFFFF;
+  border-bottom-right-radius: 4px;
+}
+
+.dhok-msg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.dhok-msg-action-btn {
+  border: 1px solid rgba(253, 60, 1, 0.35);
+  background: #FFF6EC;
+  color: #B82303;
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-family: "Anek Bangla", sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dhok-msg-action-btn:hover {
+  background: #FD3C01;
+  color: #FFFFFF;
+}
+
+/* Quick Chips Bar */
+.dhok-bot-chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 8px 10px;
+  background: #FFFFFF;
+  border-top: 1px solid #EFEAE2;
+  scrollbar-width: none;
+}
+
+.dhok-bot-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.dhok-bot-chip {
+  flex: 0 0 auto;
+  border: 1px solid rgba(253, 60, 1, 0.25);
+  background: #FFF9F2;
+  color: #3A1404;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-family: "Anek Bangla", sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dhok-bot-chip:hover {
+  background: #FD3C01;
+  color: #FFFFFF;
+  border-color: #FD3C01;
+}
+
+/* Input Composer */
+.dhok-bot-composer {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px;
+  background: #FFFFFF;
+  border-top: 1px solid #EFEAE2;
+}
+
+.dhok-bot-input {
+  flex: 1;
+  min-width: 0;
+  border: 1.5px solid #E2D8CC;
+  border-radius: 999px;
+  padding: 9px 14px;
+  font-family: "Anek Bangla", "Hind Siliguri", sans-serif;
+  font-size: 14px;
+  color: #1F2937;
+  outline: none;
+}
+
+.dhok-bot-input:focus {
+  border-color: #FD3C01;
+}
+
+.dhok-bot-mic-btn,
+.dhok-bot-send-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+.dhok-bot-mic-btn {
+  background: #F3F4F6;
+  color: #374151;
+  font-size: 17px;
+}
+
+.dhok-bot-mic-btn.is-listening {
+  background: #DC2626;
+  color: #FFFFFF;
+  animation: dhokMicPulse 1s ease-in-out infinite;
+}
+
+@keyframes dhokMicPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
+  50% { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
+}
+
+.dhok-bot-send-btn {
+  background: #FD3C01;
+  color: #FFFFFF;
+  font-size: 16px;
+}
+
+.dhok-bot-send-btn:hover {
+  background: #D92B00;
+}
+
+/* Voice Call Mode Overlay inside Panel */
+.dhok-voice-call-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(165deg, #1E130C 0%, #3A1404 55%, #163020 100%);
+  color: #FFFFFF;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 20px 24px;
+  z-index: 5;
+  text-align: center;
+}
+
+.dhok-voice-call-overlay.is-active {
+  display: flex;
+}
+
+.dhok-call-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.dhok-call-badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(74, 222, 128, 0.18);
+  color: #86EFAC;
+}
+
+.dhok-call-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.dhok-call-orb-wrap {
+  position: relative;
+  width: 124px;
+  height: 124px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dhok-call-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 149, 8, 0.55);
+  opacity: 0;
+}
+
+.dhok-call-orb-wrap.is-active .dhok-call-ring {
+  animation: dhokOrbWave 1.6s ease-out infinite;
+}
+
+.dhok-call-orb-wrap.is-active .dhok-call-ring:nth-child(2) {
+  animation-delay: 0.55s;
+}
+
+@keyframes dhokOrbWave {
+  0% { transform: scale(0.85); opacity: 0.85; }
+  100% { transform: scale(1.48); opacity: 0; }
+}
+
+.dhok-call-orb {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FD3C01, #FF9508);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+  box-shadow: 0 12px 32px rgba(253, 60, 1, 0.45);
+  z-index: 1;
+}
+
+.dhok-call-transcript {
+  width: 100%;
+  min-height: 76px;
+  max-height: 120px;
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #FFF7ED;
+}
+
+.dhok-call-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.dhok-call-talk-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 12px 22px;
+  background: #16A34A;
+  color: #FFFFFF;
+  font-family: "Anek Bangla", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(22, 163, 74, 0.4);
+}
+
+.dhok-call-talk-btn.is-listening {
+  background: #EAB308;
+  color: #1F2937;
+}
+
+.dhok-call-end-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 12px 18px;
+  background: #DC2626;
+  color: #FFFFFF;
+  font-family: "Anek Bangla", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 520px) {
+  .dhok-bot-root {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .dhok-bot-panel {
+    width: calc(100vw - 24px);
+    height: min(520px, calc(100vh - 96px));
+    bottom: 70px;
+  }
+
+  .dhok-bot-greeting {
+    width: min(275px, calc(100vw - 32px));
+    bottom: 70px;
+  }
+}
