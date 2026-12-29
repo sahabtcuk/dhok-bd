@@ -1,0 +1,547 @@
+/* ==========================================================
+   DHOK — WORKING SCHEDULE & APPOINTMENT BOOKING CALENDAR
+   ========================================================== */
+
+.dhok-schedule-section {
+  background: linear-gradient(180deg, #FBF7F0 0%, #FFF6EA 55%, #FBF7F0 100%);
+  padding: clamp(36px, 5vw, 68px) 16px;
+  font-family: "Anek Bangla", "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  color: #24140A;
+}
+
+.dhok-schedule-section *,
+.dhok-schedule-section *::before,
+.dhok-schedule-section *::after {
+  box-sizing: border-box;
+}
+
+.dhok-schedule-wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.dhok-schedule-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.dhok-schedule-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(253, 60, 1, 0.1);
+  color: #B82303;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.dhok-schedule-title {
+  margin: 0 0 8px;
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 800;
+  color: #24140A;
+  line-height: 1.25;
+}
+
+.dhok-schedule-sub {
+  margin: 0 auto;
+  max-width: 640px;
+  font-size: 16px;
+  color: #5C4632;
+  line-height: 1.55;
+}
+
+.dhok-schedule-tz {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 13px;
+  color: #8F7B66;
+  font-family: "Inter", sans-serif;
+}
+
+.dhok-schedule-card {
+  background: #FFFFFF;
+  border: 2px solid rgba(253, 60, 1, 0.16);
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: 0 18px 44px -22px rgba(253, 60, 1, 0.24);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+/* Calendar Header & Grid */
+.dhok-cal-panel {
+  background: #FFFBF5;
+  border: 1px solid rgba(253, 60, 1, 0.14);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.dhok-cal-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.dhok-cal-month-label {
+  font-size: 20px;
+  font-weight: 800;
+  color: #24140A;
+  margin: 0;
+}
+
+.dhok-cal-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dhok-cal-btn {
+  border: 1px solid rgba(253, 60, 1, 0.22);
+  background: #FFFFFF;
+  color: #24140A;
+  border-radius: 9px;
+  height: 36px;
+  min-width: 36px;
+  padding: 0 10px;
+  font-family: "Anek Bangla", "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.dhok-cal-btn:hover {
+  background: #FD3C01;
+  border-color: #FD3C01;
+  color: #FFFFFF;
+}
+
+.dhok-cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.dhok-cal-weekday {
+  font-size: 13px;
+  font-weight: 700;
+  color: #8F7B66;
+  padding: 4px 0;
+}
+
+.dhok-cal-weekday.is-friday {
+  color: #C11054;
+}
+
+.dhok-cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.dhok-cal-day {
+  position: relative;
+  height: 44px;
+  border: 1.5px solid transparent;
+  border-radius: 11px;
+  background: #FFFFFF;
+  color: #24140A;
+  font-family: "Inter", "Anek Bangla", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.dhok-cal-day:hover:not(:disabled) {
+  border-color: #FF9508;
+  background: #FFF2DF;
+  transform: translateY(-1px);
+}
+
+.dhok-cal-day.is-today {
+  border-color: #FF9508;
+  color: #B82303;
+  font-weight: 800;
+}
+
+.dhok-cal-day.is-selected {
+  background: linear-gradient(135deg, #FD3C01, #FF7A00);
+  border-color: #FD3C01;
+  color: #FFFFFF;
+  box-shadow: 0 6px 14px rgba(253, 60, 1, 0.28);
+}
+
+.dhok-cal-day.is-past,
+.dhok-cal-day:disabled {
+  background: #F4EFE8;
+  color: #B8ABA0;
+  cursor: not-allowed;
+  border-color: transparent;
+}
+
+.dhok-cal-day.is-empty {
+  background: transparent;
+  cursor: default;
+  pointer-events: none;
+}
+
+.dhok-cal-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #C11054;
+  position: absolute;
+  bottom: 5px;
+}
+
+.dhok-cal-day.is-selected .dhok-cal-dot {
+  background: #FFFFFF;
+}
+
+.dhok-cal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(253, 60, 1, 0.18);
+  font-size: 13px;
+  color: #5C4632;
+}
+
+.dhok-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dhok-legend-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.dhok-legend-swatch.is-avail {
+  background: #FFFFFF;
+  border: 1.5px solid #FF9508;
+}
+
+.dhok-legend-swatch.is-sel {
+  background: #FD3C01;
+}
+
+.dhok-legend-swatch.is-booked {
+  background: #C11054;
+  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+}
+
+/* Right Side: Slots + Booking Form */
+.dhok-booking-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.dhok-selected-date-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: #FFF4E4;
+  border: 1px solid rgba(255, 149, 8, 0.4);
+  border-radius: 12px;
+  padding: 12px 15px;
+}
+
+.dhok-selected-date-text {
+  font-size: 16px;
+  font-weight: 700;
+  color: #24140A;
+}
+
+.dhok-working-hours-badge {
+  font-size: 13px;
+  font-weight: 700;
+  color: #B82303;
+  background: #FFFFFF;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.dhok-slots-label {
+  font-size: 16px;
+  font-weight: 700;
+  color: #24140A;
+  margin: 0 0 10px;
+}
+
+.dhok-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.dhok-slot-btn {
+  padding: 10px 8px;
+  border-radius: 10px;
+  border: 1.5px solid #E2D5C3;
+  background: #FFFFFF;
+  color: #24140A;
+  font-family: "Inter", "Anek Bangla", sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s ease;
+}
+
+.dhok-slot-btn:hover:not(:disabled) {
+  border-color: #FD3C01;
+  background: #FFF6EB;
+}
+
+.dhok-slot-btn.is-selected {
+  background: #C11054;
+  border-color: #C11054;
+  color: #FFFFFF;
+  box-shadow: 0 5px 14px rgba(193, 16, 84, 0.28);
+}
+
+.dhok-slot-btn:disabled {
+  background: #F3F4F6;
+  border-color: #E5E7EB;
+  color: #9CA3AF;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.dhok-booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(36, 20, 10, 0.12);
+}
+
+.dhok-booking-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dhok-booking-field label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: #24140A;
+  margin-bottom: 5px;
+}
+
+.dhok-booking-field input,
+.dhok-booking-field select,
+.dhok-booking-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #D9DCE1;
+  border-radius: 9px;
+  font-family: "Anek Bangla", "Hind Siliguri", sans-serif;
+  font-size: 14.5px;
+  color: #1A1E23;
+  background: #FFFFFF;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dhok-booking-field input:focus,
+.dhok-booking-field select:focus,
+.dhok-booking-field textarea:focus {
+  border-color: #FD3C01;
+  box-shadow: 0 0 0 3px rgba(253, 60, 1, 0.12);
+}
+
+.dhok-booking-submit {
+  width: 100%;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #FD3C01, #E02E00);
+  color: #FFFFFF;
+  font-family: "Anek Bangla", "Hind Siliguri", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(253, 60, 1, 0.26);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.dhok-booking-submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(253, 60, 1, 0.36);
+}
+
+.dhok-booking-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.dhok-booking-msg {
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 10px 13px;
+  display: none;
+}
+
+.dhok-booking-msg.is-error {
+  display: block;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: #B91C1C;
+}
+
+.dhok-booking-msg.is-success {
+  display: block;
+  background: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  color: #166534;
+}
+
+/* My Upcoming Bookings Strip */
+.dhok-upcoming-box {
+  margin-top: 22px;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(253, 60, 1, 0.14);
+  border-radius: 16px;
+  padding: 18px 20px;
+}
+
+.dhok-upcoming-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.dhok-upcoming-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: #24140A;
+}
+
+.dhok-upcoming-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.dhok-upcoming-item {
+  background: #FFFBF5;
+  border: 1px solid rgba(255, 149, 8, 0.35);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.dhok-upcoming-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dhok-upcoming-id {
+  font-family: "Inter", monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: #B82303;
+  background: #FFEBD6;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.dhok-upcoming-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.dhok-gcal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1D4ED8;
+  text-decoration: none;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+}
+
+.dhok-gcal-link:hover {
+  background: #DBEAFE;
+}
+
+.dhok-cancel-apt-btn {
+  border: 1px solid #FCA5A5;
+  background: #FEF2F2;
+  color: #B91C1C;
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-family: "Anek Bangla", sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .dhok-schedule-card {
+    grid-template-columns: 1fr;
+    padding: 18px;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 560px) {
+  .dhok-cal-day {
+    height: 40px;
+    font-size: 14px;
+  }
+
+  .dhok-slots-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dhok-booking-row {
+    grid-template-columns: 1fr;
+  }
+}

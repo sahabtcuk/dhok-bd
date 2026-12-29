@@ -17,6 +17,7 @@
   />
 
   <link rel="stylesheet" href="css/landing.css" />
+  <link rel="stylesheet" href="css/schedule.css" />
   <link rel="stylesheet" href="css/checkout.css" />
 </head>
 <body>
@@ -599,6 +600,108 @@
 </div>
 
   <!-- ==========================================================
+       WORKING SCHEDULE & APPOINTMENT BOOKING CALENDAR (#schedule)
+       ========================================================== -->
+  <section id="schedule" class="dhok-schedule-section" aria-label="Working Schedule Booking Calendar">
+    <div class="dhok-schedule-wrap">
+      <div class="dhok-schedule-header">
+        <span class="dhok-schedule-pill">📅 Working Schedule &amp; Booking</span>
+        <h2 class="dhok-schedule-title">সময়সূচী দেখুন ও অ্যাপয়েন্টমেন্ট বুক করুন</h2>
+        <p class="dhok-schedule-sub">
+          যেকোনো জায়গা থেকে সুবিধামতো তারিখ ও সময় সিলেক্ট করে মিটিং, কল বা কাজের শিডিউল বুক করুন।
+        </p>
+        <span id="dhok-schedule-tz" class="dhok-schedule-tz"></span>
+      </div>
+
+      <div class="dhok-schedule-card">
+        <!-- Left: Interactive Monthly Calendar -->
+        <div class="dhok-cal-panel">
+          <div class="dhok-cal-topbar">
+            <h3 id="dhok-cal-month-label" class="dhok-cal-month-label"></h3>
+            <div class="dhok-cal-nav">
+              <button type="button" id="dhok-cal-today" class="dhok-cal-btn">আজ</button>
+              <button type="button" id="dhok-cal-prev" class="dhok-cal-btn" aria-label="Previous month">‹</button>
+              <button type="button" id="dhok-cal-next" class="dhok-cal-btn" aria-label="Next month">›</button>
+            </div>
+          </div>
+
+          <div class="dhok-cal-weekdays">
+            <div class="dhok-cal-weekday">রবি</div>
+            <div class="dhok-cal-weekday">সোম</div>
+            <div class="dhok-cal-weekday">মঙ্গল</div>
+            <div class="dhok-cal-weekday">বুধ</div>
+            <div class="dhok-cal-weekday">বৃহঃ</div>
+            <div class="dhok-cal-weekday is-friday">শুক্র</div>
+            <div class="dhok-cal-weekday">শনি</div>
+          </div>
+
+          <div id="dhok-cal-days" class="dhok-cal-days"></div>
+
+          <div class="dhok-cal-legend">
+            <span class="dhok-legend-item"><span class="dhok-legend-swatch is-avail"></span> আজ</span>
+            <span class="dhok-legend-item"><span class="dhok-legend-swatch is-sel"></span> নির্বাচিত তারিখ</span>
+            <span class="dhok-legend-item"><span class="dhok-legend-swatch is-booked"></span> বুকিং আছে</span>
+          </div>
+        </div>
+
+        <!-- Right: Time Slots & Booking Form -->
+        <div class="dhok-booking-panel">
+          <div class="dhok-selected-date-bar">
+            <span id="dhok-selected-date-text" class="dhok-selected-date-text"></span>
+            <span class="dhok-working-hours-badge">⏰ 10:00 AM – 08:00 PM</span>
+          </div>
+
+          <div>
+            <h4 class="dhok-slots-label">সময় সিলেক্ট করুন (Available Time Slots)</h4>
+            <div id="dhok-slots-grid" class="dhok-slots-grid"></div>
+          </div>
+
+          <form id="dhok-booking-form" class="dhok-booking-form" novalidate>
+            <div class="dhok-booking-row">
+              <div class="dhok-booking-field">
+                <label for="apt_name">আপনার নাম <span class="dhok-required">*</span></label>
+                <input type="text" id="apt_name" placeholder="সম্পূর্ণ নাম লিখুন" required />
+              </div>
+              <div class="dhok-booking-field">
+                <label for="apt_phone">মোবাইল / WhatsApp <span class="dhok-required">*</span></label>
+                <input type="tel" id="apt_phone" placeholder="+8801XXXXXXXXX" required />
+              </div>
+            </div>
+
+            <div class="dhok-booking-field">
+              <label for="apt_mode">মিটিং / যোগাযোগের মাধ্যম</label>
+              <select id="apt_mode">
+                <option value="WhatsApp / Phone Call">WhatsApp / Phone Call (যেকোনো জায়গা থেকে)</option>
+                <option value="Online Video Meeting">Online Video Meeting (Google Meet / Zoom)</option>
+                <option value="In-Person / Office Visit">সরাসরি দেখা / Office Visit</option>
+              </select>
+            </div>
+
+            <div class="dhok-booking-field">
+              <label for="apt_note">কাজের বিবরণ / নোট (ঐচ্ছিক)</label>
+              <textarea id="apt_note" rows="2" placeholder="কী বিষয়ে কথা বলতে চান সংক্ষেপে লিখুন..."></textarea>
+            </div>
+
+            <button type="submit" id="dhok-booking-submit" class="dhok-booking-submit">
+              সময় সিলেক্ট করে কনফার্ম করুন
+            </button>
+
+            <div id="dhok-booking-msg" class="dhok-booking-msg" role="status"></div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Booked Appointments Summary -->
+      <div id="dhok-upcoming-box" class="dhok-upcoming-box" style="display: none;">
+        <div class="dhok-upcoming-header">
+          <h3 class="dhok-upcoming-title">📋 আপনার কনফার্মকৃত শিডিউল</h3>
+        </div>
+        <div id="dhok-upcoming-list" class="dhok-upcoming-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================
        DHOK — CHECKOUT SECTION (#order1)
        ========================================================== -->
   <section id="order1" class="dhok-checkout-outer" aria-label="Order Form">
@@ -809,6 +912,7 @@
   </div>
 
   <script src="js/landing.js" defer></script>
+  <script src="js/schedule.js" defer></script>
   <script src="js/checkout.js" defer></script>
 </body>
 </html>
