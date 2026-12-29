@@ -1,0 +1,2512 @@
+/* Base reset & smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #FFFFFF;
+  color: #24140A;
+  font-family: "Anek Bangla", "Hind Siliguri", "Noto Sans Bengali", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ==========================================================
+           DHOK HERO SECTION
+           ========================================================== */
+
+        .dhok-hero-section {
+            background-color: #FCF1E5;
+
+            /* Strong soft overlay for better text readability */
+            background-image:
+                linear-gradient(
+                    rgba(252, 241, 229, 0.78),
+                    rgba(252, 241, 229, 0.78)
+                ),
+                url('../images/bg-icons.png');
+
+            background-repeat: repeat;
+            background-size: auto, 350px auto;
+
+            animation: dhokBackgroundMove 14s ease-in-out infinite alternate;
+
+            padding: 45px 20px 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            box-sizing: border-box;
+            overflow: hidden;
+
+            position: relative;
+        }
+
+
+        /* ==========================================================
+           BACKGROUND ANIMATION
+           ========================================================== */
+
+        @keyframes dhokBackgroundMove {
+
+            0% {
+                background-position: 0 0, 0 0;
+            }
+
+            100% {
+                background-position: 0 0, 0 90px;
+            }
+
+        }
+
+
+        /* ==========================================================
+           MAIN CONTAINER
+           ========================================================== */
+
+        .dhok-container {
+            max-width: 1200px;
+            width: 100%;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 45px;
+
+            position: relative;
+            z-index: 2;
+        }
+
+
+        /* ==========================================================
+           LEFT CONTENT
+           ========================================================== */
+
+        .dhok-content {
+            flex: 1.1;
+            min-width: 300px;
+
+            padding-bottom: 45px;
+
+            position: relative;
+            z-index: 3;
+        }
+
+
+        /* ==========================================================
+           LOGO & H1 IMAGE AREA & ANIMATION (CONTROLLED SIZES)
+           ========================================================== */
+
+        .dhok-brand-area {
+            margin-bottom: 22px;
+            max-width: 480px; /* PC layout fixed bounds */
+
+            /* Animation from Left */
+            animation: slideInLeft 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            will-change: transform, opacity;
+        }
+
+        .dhok-logo {
+            width: 130px; /* Controlled logo width for PC */
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .dhok-h1-image {
+            width: 100%;
+            max-width: 420px; /* Controlled text image width for PC */
+            height: auto;
+            display: block;
+        }
+
+        /* Slide In From Left Animation Keyframes */
+        @keyframes slideInLeft {
+            0% {
+                opacity: 0;
+                transform: translateX(-80px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+
+        /* ==========================================================
+           PARAGRAPH
+           ========================================================== */
+
+        .dhok-content p {
+
+            color: #24170F;
+
+            font-size: 1.1rem;
+
+            line-height: 1.75;
+
+            font-weight: 500;
+
+            margin: 0 0 30px;
+
+            font-family:
+                'SolaimanLipi',
+                'Noto Sans Bengali',
+                sans-serif;
+
+            max-width: 580px;
+
+            /* Bright white paragraph background */
+            background: rgba(255, 255, 255, 0.95);
+
+            padding: 19px 23px;
+
+            border-radius: 16px;
+
+            border-left: 4px solid #F1410F;
+
+            box-shadow:
+                0 10px 30px rgba(60, 30, 10, 0.08);
+
+            box-sizing: border-box;
+        }
+
+
+        /* ==========================================================
+           BUTTON GROUP
+           ========================================================== */
+
+        .btn-group {
+
+            display: flex;
+
+            gap: 15px;
+
+            flex-wrap: wrap;
+
+            align-items: center;
+        }
+
+
+        /* ==========================================================
+           ORDER BUTTON
+           ========================================================== */
+
+        .btn-order {
+
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #F1410F 0%,
+                    #FFA008 100%
+                );
+
+            color: #FFFFFF;
+
+            font-size: 1.2rem;
+
+            font-weight: 700;
+
+            padding: 14px 32px;
+
+            border-radius: 50px;
+
+            text-decoration: none;
+
+            border: none;
+
+            box-shadow:
+                0 9px 22px rgba(241, 65, 15, 0.28);
+
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+
+            font-family:
+                'SolaimanLipi',
+                'Noto Sans Bengali',
+                sans-serif;
+        }
+
+
+        /* Order button hover */
+
+        .btn-order:hover {
+
+            transform: translateY(-4px);
+
+            box-shadow:
+                0 14px 30px rgba(241, 65, 15, 0.38);
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #FFA008 0%,
+                    #F1410F 100%
+                );
+
+            color: #FFFFFF;
+        }
+
+
+        /* ==========================================================
+           BENEFITS BUTTON
+           ========================================================== */
+
+        .btn-benefits {
+
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #F1410F 0%,
+                    #FFA008 100%
+                );
+
+            color: #FFFFFF;
+
+            font-size: 1.2rem;
+
+            font-weight: 700;
+
+            padding: 14px 30px;
+
+            border-radius: 50px;
+
+            text-decoration: none;
+
+            border: none;
+
+            box-shadow:
+                0 9px 22px rgba(241, 65, 15, 0.25);
+
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+
+            font-family:
+                'SolaimanLipi',
+                'Noto Sans Bengali',
+                sans-serif;
+        }
+
+
+        /* Benefits button hover */
+
+        .btn-benefits:hover {
+
+            transform: translateY(-4px);
+
+            box-shadow:
+                0 14px 30px rgba(241, 65, 15, 0.38);
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #FFA008 0%,
+                    #F1410F 100%
+                );
+
+            color: #FFFFFF;
+        }
+
+
+        /* ==========================================================
+           RIGHT SIDE IMAGE AREA
+           ========================================================== */
+
+        .dhok-image {
+
+            flex: 0.9;
+
+            min-width: 280px;
+
+            text-align: center;
+
+            align-self: flex-end;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: flex-end;
+
+            position: relative;
+
+            z-index: 2;
+
+            /* Prevent the image from being clipped */
+            overflow: visible;
+        }
+
+
+        /* ==========================================================
+           SOFT GLOW BEHIND MODEL
+           ========================================================== */
+
+        .dhok-image::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 330px;
+            height: 330px;
+
+            left: 50%;
+            top: 48%;
+
+            transform: translate(-50%, -50%);
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(255, 160, 8, 0.18) 0%,
+                    rgba(241, 65, 15, 0.08) 42%,
+                    rgba(255, 255, 255, 0) 72%
+                );
+
+            filter: blur(8px);
+
+            z-index: -1;
+
+            pointer-events: none;
+        }
+
+
+        /* ==========================================================
+           SOFT FLOOR SHADOW
+           ========================================================== */
+
+        .dhok-image::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 210px;
+            height: 28px;
+
+            left: 50%;
+            bottom: 8px;
+
+            transform: translateX(-50%);
+
+            background:
+                radial-gradient(
+                    ellipse,
+                    rgba(70, 35, 15, 0.20) 0%,
+                    rgba(70, 35, 15, 0.08) 45%,
+                    transparent 72%
+                );
+
+            filter: blur(5px);
+
+            z-index: -1;
+
+            pointer-events: none;
+        }
+
+
+        /* ==========================================================
+           PRODUCT / MODEL IMAGE
+           ========================================================== */
+
+        .dhok-image img {
+
+            max-width: 100%;
+
+            width: auto;
+
+            height: auto;
+
+            max-height: 490px;
+
+            display: block;
+
+            object-fit: contain;
+
+            position: relative;
+
+            z-index: 2;
+
+            /* Premium static shadow */
+            filter:
+                drop-shadow(
+                    0 18px 22px rgba(70, 35, 15, 0.14)
+                )
+                drop-shadow(
+                    0 5px 10px rgba(241, 65, 15, 0.08)
+                );
+
+            /* Gentle breathing effect without vertical movement */
+            animation:
+                dhokImageBreath 5s ease-in-out infinite;
+
+            transform-origin: center bottom;
+
+            will-change: transform;
+        }
+
+
+        /* ==========================================================
+           GENTLE IMAGE BREATHING EFFECT
+           ========================================================== */
+
+        @keyframes dhokImageBreath {
+
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.015);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+
+        }
+
+
+        /* ==========================================================
+           TABLET RESPONSIVE
+           ========================================================== */
+
+        @media (max-width: 992px) {
+
+            .dhok-hero-section {
+
+                padding:
+                    38px 15px 0;
+            }
+
+
+            .dhok-container {
+
+                flex-direction: column;
+
+                gap: 25px;
+
+                text-align: center;
+            }
+
+
+            .dhok-content {
+
+                padding-bottom: 0;
+
+                width: 100%;
+            }
+
+
+            .dhok-brand-area {
+                margin-left: auto;
+                margin-right: auto;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .dhok-logo {
+                width: 120px;
+            }
+
+            .dhok-h1-image {
+                max-width: 360px;
+            }
+
+
+            .dhok-content p {
+
+                font-size: 1rem;
+
+                max-width: 680px;
+
+                margin-left: auto;
+                margin-right: auto;
+
+                text-align: center;
+            }
+
+
+            .btn-group {
+
+                justify-content: center;
+            }
+
+
+            .dhok-image {
+
+                align-self: center;
+
+                width: 100%;
+
+                min-width: 0;
+
+                overflow: visible;
+            }
+
+
+            .dhok-image img {
+
+                max-height: 390px;
+            }
+
+
+            .dhok-image::before {
+
+                width: 280px;
+                height: 280px;
+            }
+
+
+            .dhok-image::after {
+
+                width: 180px;
+                height: 24px;
+
+                bottom: 5px;
+            }
+
+        }
+
+
+        /* ==========================================================
+           MOBILE RESPONSIVE
+           ========================================================== */
+
+        @media (max-width: 600px) {
+
+            .dhok-hero-section {
+
+                padding:
+                    28px 12px 0;
+            }
+
+
+            .dhok-container {
+
+                gap: 20px;
+            }
+
+
+            .dhok-logo {
+                width: 100px; /* Mobile logo size */
+                margin-bottom: 10px;
+            }
+
+            .dhok-h1-image {
+                max-width: 280px; /* Mobile title image size */
+            }
+
+
+            .dhok-content p {
+
+                font-size: 0.94rem;
+
+                line-height: 1.7;
+
+                padding:
+                    15px 15px;
+
+                margin-bottom: 22px;
+
+                border-left-width: 3px;
+
+                border-radius: 13px;
+            }
+
+
+            .btn-group {
+
+                gap: 9px;
+
+                justify-content: center;
+            }
+
+
+            .btn-order,
+            .btn-benefits {
+
+                font-size: 0.95rem;
+
+                padding:
+                    11px 19px;
+
+                min-height: 44px;
+
+                box-sizing: border-box;
+            }
+
+
+            .dhok-image {
+
+                margin-top: 2px;
+
+                overflow: visible;
+            }
+
+
+            .dhok-image img {
+
+                max-height: 335px;
+
+                max-width: 95%;
+            }
+
+
+            .dhok-image::before {
+
+                width: 245px;
+                height: 245px;
+            }
+
+
+            .dhok-image::after {
+
+                width: 155px;
+                height: 20px;
+
+                bottom: 4px;
+            }
+
+        }
+
+
+        /* ==========================================================
+           SMALL MOBILE
+           ========================================================== */
+
+        @media (max-width: 380px) {
+
+            .dhok-logo {
+                width: 85px;
+            }
+
+            .dhok-h1-image {
+                max-width: 240px;
+            }
+
+
+            .dhok-content p {
+
+                font-size: 0.89rem;
+
+                padding:
+                    13px 13px;
+            }
+
+
+            .btn-order,
+            .btn-benefits {
+
+                font-size: 0.87rem;
+
+                padding:
+                    10px 16px;
+            }
+
+
+            .dhok-image img {
+
+                max-height: 300px;
+            }
+
+
+            .dhok-image::before {
+
+                width: 220px;
+                height: 220px;
+            }
+
+
+            .dhok-image::after {
+
+                width: 140px;
+            }
+
+        }
+
+
+        /* ==========================================================
+           ACCESSIBILITY
+           ========================================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .dhok-hero-section,
+            .dhok-image img,
+            .dhok-brand-area {
+
+                animation: none;
+            }
+
+        }
+
+/* ==========================================================
+   DHOK — SECTION 01 · WHAT'S INSIDE
+   ========================================================== */
+
+.dh02{
+  --orange:#FD3C01;
+  --amber:#FCA200;
+  --orange-deep:#B82303;
+  --ink:#24140A;
+  --ink-2:#5C4632;
+  --muted:#8F7B66;
+  --cream:#FBF7F0;
+  --cream-2:#F6EFE3;
+  --deep:#3A1404;
+  --line:rgba(253,60,1,.14);
+  --shadow-s:0 2px 10px rgba(253,60,1,.08);
+  --shadow-m:0 16px 40px -20px rgba(253,60,1,.25);
+  --r-l:34px;
+  --r-xl:46px;
+  --pad:clamp(18px,4vw,64px);
+  --max:1200px;
+  --ff:"Hind Siliguri","Noto Sans Bengali",-apple-system,"Segoe UI",system-ui,sans-serif;
+
+  font-family:var(--ff);
+  background:linear-gradient(180deg,var(--cream),var(--cream-2) 60%,var(--cream));
+  color:var(--ink);
+  padding:clamp(24px,4vw,50px) var(--pad);
+  position:relative;
+  overflow:hidden;
+}
+
+.dh02 *,
+.dh02 *::before,
+.dh02 *::after{
+  box-sizing:border-box;
+}
+
+.dh02 h2,
+.dh02 h3,
+.dh02 p{
+  margin:0;
+  padding:0;
+}
+
+.dh02 img{
+  max-width:100%;
+  height:auto;
+  display:block;
+}
+
+.dh02-wrap{
+  width:100%;
+  max-width:var(--max);
+  margin:auto;
+  position:relative;
+  z-index:2;
+}
+
+.dh02-head{
+  max-width:720px;
+  margin:0 auto clamp(20px,3vw,36px);
+  text-align:center;
+}
+
+.dh02-title{
+  margin-top:12px!important;
+  font-weight:700;
+  letter-spacing:-.01em;
+  line-height:1.2;
+  color:var(--deep);
+  font-size:clamp(1.5rem,3.4vw,2.5rem);
+}
+
+.dh02-lead{
+  margin:12px auto 0!important;
+  font-size:clamp(.98rem,1.45vw,1.1rem);
+  line-height:1.7;
+  color:var(--ink-2);
+  max-width:58ch;
+}
+
+/* INGREDIENT GRID */
+
+.dh02-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:clamp(18px,2.4vw,30px);
+}
+
+.dh02-card{
+  position:relative;
+  border-radius:var(--r-l);
+  padding:clamp(16px,2vw,24px);
+  background:#fff;
+  border:1px solid var(--line);
+  box-shadow:var(--shadow-s);
+  text-align:center;
+  overflow:hidden;
+
+  opacity:0;
+  transform:translateY(26px);
+
+  transition:
+    opacity .7s ease,
+    transform .8s cubic-bezier(.22,1,.36,1),
+    box-shadow .4s ease,
+    border-color .4s ease;
+}
+
+.dh02-card.dh02-show{
+  opacity:1;
+  transform:none;
+}
+
+.dh02-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:0;
+  transition:opacity .5s ease;
+  background:
+    radial-gradient(
+      120% 100% at 0% 0%,
+      rgba(252,162,0,.12),
+      transparent 60%
+    );
+}
+
+.dh02-card:hover{
+  transform:translateY(-8px);
+  box-shadow:var(--shadow-m);
+  border-color:rgba(253,60,1,.35);
+}
+
+.dh02-card:hover::before{
+  opacity:1;
+}
+
+.dh02-fig{
+  position:relative;
+  width:clamp(88px,11vw,132px);
+  aspect-ratio:1;
+  margin:0 auto 14px;
+  border-radius:50%;
+  overflow:hidden;
+  border:1px solid rgba(253,60,1,.16);
+  box-shadow:var(--shadow-s);
+}
+
+.dh02-fig::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  box-shadow:inset 0 -14px 22px rgba(253,60,1,.12);
+}
+
+.dh02-fig img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .6s cubic-bezier(.22,1,.36,1);
+}
+
+.dh02-card:hover .dh02-fig img{
+  transform:scale(1.12);
+}
+
+.dh02-number{
+  position:absolute;
+  top:12px;
+  right:16px;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:.78rem;
+  font-weight:700;
+  color:#fff;
+  background:linear-gradient(135deg,var(--amber),var(--orange));
+  box-shadow:0 6px 14px -6px rgba(253,60,1,.6);
+  z-index:2;
+}
+
+.dh02-card h3{
+  font-size:clamp(.98rem,1.4vw,1.14rem);
+  font-weight:700;
+  color:var(--deep);
+}
+
+.dh02-tag{
+  margin-top:6px!important;
+  font-size:.82rem;
+  line-height:1.4;
+  color:var(--muted);
+}
+
+.dh02-bar{
+  width:44px;
+  height:3px;
+  margin:12px auto 0;
+  border-radius:2px;
+  background:linear-gradient(90deg,var(--orange),var(--amber));
+}
+
+/* GATHER BOX */
+
+.dh02-gather{
+  margin:clamp(28px,4vw,44px) auto 0;
+  max-width:640px;
+  text-align:center;
+  padding:clamp(20px,3vw,32px) clamp(20px,3vw,36px);
+  border-radius:var(--r-xl);
+  position:relative;
+  overflow:hidden;
+  background:#fff;
+  border:1px solid var(--line);
+  box-shadow:var(--shadow-s);
+
+  opacity:0;
+  transform:scale(.92);
+  transition:
+    opacity .7s ease,
+    transform .8s cubic-bezier(.22,1,.36,1);
+}
+
+.dh02-gather.dh02-show{
+  opacity:1;
+  transform:none;
+}
+
+.dh02-gather::before{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:-60%;
+  transform:translateX(-50%);
+  width:70%;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:radial-gradient(
+    closest-side,
+    rgba(252,162,0,.2),
+    transparent 70%
+  );
+}
+
+.dh02-gather h3{
+  font-size:clamp(1.2rem,2.6vw,1.8rem);
+  color:var(--deep);
+  font-weight:600;
+  position:relative;
+}
+
+.dh02-gather p{
+  margin-top:10px!important;
+  font-size:clamp(.9rem,1.35vw,1.05rem);
+  color:var(--ink-2);
+  position:relative;
+  line-height:1.7;
+}
+
+/* ORDER BUTTON STYLES */
+
+.dh02-btn-wrap {
+  text-align: center;
+  margin-top: clamp(24px, 3.5vw, 36px);
+  position: relative;
+  z-index: 3;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .7s ease, transform .8s cubic-bezier(.22,1,.36,1);
+}
+
+.dh02-btn-wrap.dh02-show {
+  opacity: 1;
+  transform: none;
+}
+
+.dh02-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #FB420A 0%, #FCA300 100%);
+  color: #ffffff !important;
+  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+  font-weight: 700;
+  padding: 14px 42px;
+  border-radius: 8px;
+  text-decoration: none;
+  border: none;
+  box-shadow: 0 8px 20px -6px rgba(251, 66, 10, 0.45);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.dh02-btn:hover {
+  background: linear-gradient(135deg, #FCA300 0%, #FB420A 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px -5px rgba(251, 66, 10, 0.55);
+  color: #ffffff;
+}
+
+.dh02-btn:active {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px -3px rgba(251, 66, 10, 0.4);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1024px){
+  .dh02-grid{
+    grid-template-columns:repeat(2,1fr);
+    gap:16px 12px;
+  }
+  
+  .dh02-card{
+    padding:16px 10px;
+  }
+}
+
+@media(max-width:768px){
+  .dh02-btn {
+    padding: 12px 28px;
+    font-size: 0.92rem;
+    width: 100%;
+    max-width: 280px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  .dh02-card,
+  .dh02-gather,
+  .dh02-btn-wrap{
+    opacity:1!important;
+    transform:none!important;
+    transition:none!important;
+  }
+}
+
+/* ==========================================================
+   DHOK — WHY DHOK SECTION
+   ========================================================== */
+
+.dh04{
+  --orange:#FD3C01;
+  --amber:#FCA200;
+  --deep:#3A1404;
+  --card:#4A1E0A;
+  --text:#FFF5EC;
+  --muted:rgba(255,245,236,.78);
+
+  --ff:"Hind Siliguri","Noto Sans Bengali",-apple-system,
+        BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+
+  background:
+    radial-gradient(circle at 10% 0%, rgba(252,162,0,.08), transparent 30%),
+    radial-gradient(circle at 90% 10%, rgba(253,60,1,.08), transparent 30%),
+    var(--deep);
+
+  color:var(--text);
+  padding:clamp(22px,4vw,45px) clamp(14px,4vw,55px) clamp(45px,6vw,75px);
+
+  font-family:var(--ff);
+  position:relative;
+  overflow:hidden;
+}
+
+/* Decorative glow */
+.dh04::before{
+  content:"";
+  position:absolute;
+  width:380px;
+  height:380px;
+  left:-220px;
+  top:80px;
+  border-radius:50%;
+  background:rgba(252,162,0,.07);
+  filter:blur(80px);
+  pointer-events:none;
+}
+
+.dh04::after{
+  content:"";
+  position:absolute;
+  width:350px;
+  height:350px;
+  right:-220px;
+  bottom:20px;
+  border-radius:50%;
+  background:rgba(253,60,1,.08);
+  filter:blur(80px);
+  pointer-events:none;
+}
+
+.dh04 *,
+.dh04 *::before,
+.dh04 *::after{
+  box-sizing:border-box;
+}
+
+.dh04-wrap{
+  width:100%;
+  max-width:1100px;
+  margin:auto;
+  position:relative;
+  z-index:2;
+}
+
+
+/* =========================
+   HEADER
+   ========================= */
+
+.dh04-head{
+  max-width:900px;
+  margin:0 auto clamp(22px,3vw,34px);
+  text-align:center;
+}
+
+.dh04-eyebrow{
+  display:none;
+}
+
+.dh04-title{
+  margin:0;
+  color:#FFF8F1;
+  font-size:clamp(2rem,4.5vw,3.3rem);
+  line-height:1.2;
+  font-weight:800;
+  letter-spacing:-.02em;
+}
+
+.dh04-lead{
+  margin:8px auto 0;
+  max-width:850px;
+  color:rgba(255,245,236,.86);
+  font-size:clamp(.9rem,1.5vw,1.08rem);
+  line-height:1.65;
+  font-weight:400;
+}
+
+
+/* =========================
+   GRID
+   ========================= */
+
+.dh04-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:clamp(14px,1.7vw,20px);
+}
+
+
+/* =========================
+   CARD
+   ========================= */
+
+.dh04-card{
+  position:relative;
+
+  min-width:0;
+
+  padding:clamp(17px,2vw,25px);
+
+  border-radius:22px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,.065),
+      rgba(255,255,255,.025)
+    ),
+    var(--card);
+
+  border:1px solid rgba(255,213,160,.17);
+
+  overflow:hidden;
+
+  opacity:0;
+  transform:translateY(28px);
+
+  transition:
+    opacity .7s ease,
+    transform .8s cubic-bezier(.22,1,.36,1),
+    border-color .4s ease,
+    box-shadow .4s ease;
+}
+
+.dh04-card.dh04-show{
+  opacity:1;
+  transform:none;
+}
+
+
+/* Card Hover Glow */
+
+.dh04-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+
+  opacity:0;
+
+  background:
+    radial-gradient(
+      120% 100% at 0% 0%,
+      rgba(252,162,0,.16),
+      transparent 60%
+    );
+
+  transition:opacity .5s ease;
+  pointer-events:none;
+}
+
+.dh04-card:hover{
+  transform:translateY(-7px);
+  border-color:rgba(252,162,0,.5);
+
+  box-shadow:
+    0 14px 35px rgba(0,0,0,.25),
+    inset 0 0 25px rgba(252,162,0,.04);
+}
+
+.dh04-card:hover::before{
+  opacity:1;
+}
+
+
+/* =========================
+   ICON
+   ========================= */
+
+.dh04-icon{
+  width:47px;
+  height:47px;
+
+  margin:0 0 12px;
+
+  border-radius:13px;
+
+  display:grid;
+  place-items:center;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(252,162,0,.22),
+      rgba(252,162,0,.08)
+    );
+
+  border:1px solid rgba(252,162,0,.28);
+
+  position:relative;
+  z-index:2;
+
+  transition:
+    transform .4s ease,
+    background .4s ease;
+}
+
+.dh04-card:hover .dh04-icon{
+  transform:scale(1.08) rotate(-3deg);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(252,162,0,.3),
+      rgba(252,162,0,.12)
+    );
+}
+
+.dh04-icon svg{
+  width:24px;
+  height:24px;
+
+  stroke:var(--amber);
+
+  fill:none;
+
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+
+/* =========================
+   CARD CONTENT
+   ========================= */
+
+.dh04-card h3{
+  margin:0;
+
+  color:#FFF7F0;
+
+  font-size:clamp(1rem,1.35vw,1.18rem);
+
+  font-weight:700;
+
+  line-height:1.45;
+
+  position:relative;
+  z-index:2;
+}
+
+.dh04-card p{
+  margin:7px 0 0;
+
+  color:var(--muted);
+
+  font-size:clamp(.78rem,1.05vw,.91rem);
+
+  line-height:1.7;
+
+  position:relative;
+  z-index:2;
+}
+
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media(max-width:900px){
+
+  .dh04-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+}
+
+
+/* MOBILE — LARGER & CLEARER FONT SIZES */
+
+@media(max-width:600px){
+
+  .dh04{
+    padding:
+      22px
+      12px
+      45px;
+  }
+
+  .dh04-head{
+    margin-bottom:24px;
+  }
+
+  .dh04-title{
+    font-size:clamp(1.85rem,7.5vw,2.3rem);
+  }
+
+  .dh04-lead{
+    font-size:.95rem;
+    line-height:1.6;
+    padding:0 4px;
+  }
+
+  .dh04-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+  }
+
+  .dh04-card{
+    padding:16px 14px 18px;
+    border-radius:18px;
+  }
+
+  .dh04-icon{
+    width:42px;
+    height:42px;
+    margin:0 0 10px;
+    border-radius:11px;
+  }
+
+  .dh04-icon svg{
+    width:21px;
+    height:21px;
+  }
+
+  .dh04-card h3{
+    font-size:1.02rem;
+    line-height:1.35;
+  }
+
+  .dh04-card p{
+    margin-top:6px;
+    font-size:.85rem;
+    line-height:1.5;
+  }
+
+  .dh04-card:hover{
+    transform:translateY(-4px);
+  }
+
+}
+
+
+/* Very Small Mobile */
+
+@media(max-width:360px){
+
+  .dh04{
+    padding-left:10px;
+    padding-right:10px;
+  }
+
+  .dh04-grid{
+    gap:10px;
+  }
+
+  .dh04-card{
+    padding:14px 11px 16px;
+  }
+
+  .dh04-card h3{
+    font-size:.92rem;
+  }
+
+  .dh04-card p{
+    font-size:.78rem;
+  }
+
+}
+
+
+/* =========================
+   REDUCED MOTION
+   ========================= */
+
+@media(prefers-reduced-motion:reduce){
+
+  .dh04-card{
+    opacity:1!important;
+    transform:none!important;
+    transition:none!important;
+  }
+
+}
+
+
+/* =========================
+   ACCESSIBILITY
+   ========================= */
+
+@media(hover:none){
+
+  .dh04-card:hover{
+    transform:none;
+    box-shadow:none;
+  }
+
+  .dh04-card:hover .dh04-icon{
+    transform:none;
+  }
+
+}
+
+/* ==========================================================
+   DHOK — HOW TO USE
+========================================================== */
+
+.dhok-howuse{
+  --orange:#FD3C01;
+  --amber:#FCA200;
+  --gold:#FFD15C;
+  --deep:#351200;
+  --deep2:#240A01;
+  --card:#481A05;
+  --text:#FFF7EF;
+  --muted:rgba(255,245,236,.78);
+
+  width:100%;
+  padding:clamp(25px,4vw,55px) clamp(12px,3vw,32px) 50px;
+
+  background:
+    radial-gradient(circle at 8% 15%,rgba(252,162,0,.10),transparent 28%),
+    radial-gradient(circle at 92% 85%,rgba(253,60,1,.10),transparent 30%),
+    linear-gradient(135deg,var(--deep2),var(--deep));
+
+  color:var(--text);
+
+  font-family:
+    "Hind Siliguri",
+    "Noto Sans Bengali",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  position:relative;
+  overflow:hidden;
+}
+
+.dhok-howuse *,
+.dhok-howuse *::before,
+.dhok-howuse *::after{
+  box-sizing:border-box;
+}
+
+
+/* ==========================================================
+   BACKGROUND GLOW
+========================================================== */
+
+.dhok-howuse::before{
+  content:"";
+  position:absolute;
+
+  width:380px;
+  height:380px;
+
+  left:-240px;
+  top:100px;
+
+  border-radius:50%;
+
+  background:rgba(252,162,0,.08);
+  filter:blur(85px);
+
+  pointer-events:none;
+}
+
+.dhok-howuse::after{
+  content:"";
+  position:absolute;
+
+  width:360px;
+  height:360px;
+
+  right:-230px;
+  bottom:-80px;
+
+  border-radius:50%;
+
+  background:rgba(253,60,1,.09);
+  filter:blur(85px);
+
+  pointer-events:none;
+}
+
+
+.dhok-howuse-wrap{
+  width:100%;
+  max-width:1080px;
+  margin:auto;
+
+  position:relative;
+  z-index:2;
+}
+
+
+/* ==========================================================
+   TOP CARD
+========================================================== */
+
+.dhok-howuse-top{
+
+  display:grid;
+
+  grid-template-columns:
+    minmax(0,1fr)
+    minmax(0,1fr);
+
+  min-height:350px;
+
+  border:1px solid rgba(255,210,150,.22);
+
+  border-radius:18px;
+
+  overflow:hidden;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(76,29,5,.75),
+      rgba(42,12,1,.88)
+    );
+
+  box-shadow:
+    0 20px 55px rgba(0,0,0,.25);
+
+  opacity:0;
+  transform:translateY(30px);
+
+  transition:
+    opacity .8s ease,
+    transform .9s cubic-bezier(.22,1,.36,1);
+}
+
+.dhok-howuse-top.show{
+  opacity:1;
+  transform:none;
+}
+
+
+/* ==========================================================
+   PRODUCT IMAGE
+========================================================== */
+
+.dhok-howuse-image{
+
+  min-height:350px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  position:relative;
+
+  padding:20px 25px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(76,29,5,.75),
+      rgba(42,12,1,.88)
+    );
+}
+
+
+/* image glow */
+
+.dhok-howuse-image::before{
+
+  content:"";
+
+  position:absolute;
+
+  width:210px;
+  height:210px;
+
+  border-radius:50%;
+
+  background:rgba(252,162,0,.13);
+
+  filter:blur(55px);
+
+  animation:
+    dhokGlow 4s ease-in-out infinite;
+}
+
+@keyframes dhokGlow{
+
+  0%,100%{
+    transform:scale(.9);
+    opacity:.55;
+  }
+
+  50%{
+    transform:scale(1.1);
+    opacity:1;
+  }
+
+}
+
+
+/* PRODUCT IMAGE */
+
+.dhok-howuse-image img{
+
+  position:relative;
+  z-index:2;
+
+  display:block;
+
+  width:auto;
+  height:auto;
+
+  max-width:72%;
+  max-height:320px;
+
+  object-fit:contain;
+
+  filter:
+    drop-shadow(0 20px 25px rgba(0,0,0,.38));
+
+  animation:
+    dhokProductFloat 4.5s ease-in-out infinite;
+
+  transition:
+    transform .5s ease,
+    filter .5s ease;
+}
+
+.dhok-howuse-top:hover
+.dhok-howuse-image img{
+
+  transform:
+    translateY(-5px)
+    scale(1.025);
+
+  filter:
+    drop-shadow(0 26px 32px rgba(0,0,0,.48));
+}
+
+
+@keyframes dhokProductFloat{
+
+  0%,100%{
+    transform:translateY(0);
+  }
+
+  50%{
+    transform:translateY(-7px);
+  }
+
+}
+
+
+/* ==========================================================
+   RIGHT CONTENT
+========================================================== */
+
+.dhok-howuse-content{
+
+  padding:
+    clamp(25px,3.5vw,40px)
+    clamp(22px,3.5vw,40px);
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+
+  position:relative;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(76,29,5,.75),
+      rgba(42,12,1,.88)
+    );
+}
+
+.dhok-howuse-content::before{
+
+  content:"";
+
+  position:absolute;
+
+  top:0;
+  left:0;
+
+  width:100%;
+  height:1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255,210,120,.4),
+      transparent
+    );
+}
+
+
+/* ==========================================================
+   HEADING
+========================================================== */
+
+.dhok-howuse-title{
+
+  margin:0;
+
+  color:#FFF9F2;
+
+  font-size:
+    clamp(1.85rem,3.5vw,2.75rem);
+
+  line-height:1.2;
+
+  font-weight:800;
+}
+
+.dhok-howuse-subtitle{
+
+  margin:6px 0 20px;
+
+  color:var(--gold);
+
+  font-size:
+    clamp(.9rem,1.3vw,1.15rem);
+
+  line-height:1.5;
+
+  font-weight:600;
+}
+
+
+/* ==========================================================
+   STEPS
+========================================================== */
+
+.dhok-steps{
+
+  display:grid;
+
+  grid-template-columns:
+    repeat(3,1fr);
+
+  margin-bottom:20px;
+}
+
+.dhok-step{
+
+  min-width:0;
+
+  text-align:center;
+
+  padding:0 8px;
+
+  position:relative;
+
+  opacity:0;
+  transform:translateY(14px);
+
+  transition:
+    opacity .55s ease,
+    transform .55s ease;
+}
+
+.dhok-howuse-top.show .dhok-step{
+  opacity:1;
+  transform:none;
+}
+
+.dhok-howuse-top.show .dhok-step:nth-child(1){
+  transition-delay:.2s;
+}
+
+.dhok-howuse-top.show .dhok-step:nth-child(2){
+  transition-delay:.34s;
+}
+
+.dhok-howuse-top.show .dhok-step:nth-child(3){
+  transition-delay:.48s;
+}
+
+
+/* separator */
+
+.dhok-step:not(:last-child)::after{
+
+  content:"";
+
+  position:absolute;
+
+  right:0;
+  top:7px;
+
+  width:1px;
+  height:75px;
+
+  background:
+    rgba(255,210,150,.20);
+}
+
+
+/* icon */
+
+.dhok-step-icon{
+
+  width:48px;
+  height:48px;
+
+  margin:0 auto 8px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:12px;
+
+  border:1px solid
+    rgba(252,162,0,.34);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(252,162,0,.20),
+      rgba(252,162,0,.06)
+    );
+
+  color:var(--gold);
+
+  font-size:22px;
+
+  transition:
+    transform .35s ease,
+    background .35s ease;
+}
+
+.dhok-step:hover .dhok-step-icon{
+
+  transform:
+    translateY(-4px)
+    rotate(-3deg);
+
+  background:
+    rgba(252,162,0,.28);
+}
+
+
+.dhok-step-number{
+
+  display:block;
+
+  margin-bottom:3px;
+
+  color:var(--amber);
+
+  font-size:.75rem;
+
+  font-weight:700;
+}
+
+.dhok-step-title{
+
+  display:block;
+
+  color:#FFF6EE;
+
+  font-size:
+    clamp(.8rem,1.15vw,1rem);
+
+  line-height:1.4;
+
+  font-weight:600;
+}
+
+
+/* ==========================================================
+   COLD WATER TIP
+========================================================== */
+
+.dhok-cold-tip{
+
+  display:flex;
+  align-items:center;
+
+  gap:10px;
+
+  padding:10px 14px;
+
+  border-radius:25px;
+
+  border:1px solid
+    rgba(252,162,0,.22);
+
+  background:
+    rgba(252,162,0,.065);
+
+  color:
+    rgba(255,245,236,.88);
+
+  font-size:
+    clamp(.75rem,1.05vw,.9rem);
+
+  line-height:1.45;
+}
+
+.dhok-cold-icon{
+
+  flex:0 0 25px;
+
+  width:25px;
+  height:25px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:50%;
+
+  color:var(--gold);
+
+  background:
+    rgba(252,162,0,.13);
+  
+  font-size: 14px;
+}
+
+
+/* note */
+
+.dhok-howuse-note{
+
+  margin:16px 0 0;
+
+  text-align:center;
+
+  color:#FFF0D8;
+
+  font-size:
+    clamp(.85rem,1.15vw,1.05rem);
+
+  font-weight:600;
+}
+
+.dhok-howuse-note::after{
+
+  content:"";
+
+  display:block;
+
+  width:40px;
+  height:2px;
+
+  margin:8px auto 0;
+
+  border-radius:20px;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--amber),
+      var(--gold)
+    );
+}
+
+
+/* ==========================================================
+   STORAGE
+========================================================== */
+
+.dhok-storage{
+
+  margin-top:14px;
+
+  display:grid;
+
+  grid-template-columns:auto 1fr;
+
+  align-items:center;
+
+  gap:16px;
+
+  padding:
+    18px 24px;
+
+  border-radius:15px;
+
+  border:1px solid
+    rgba(255,210,150,.18);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,.045),
+      rgba(255,255,255,.015)
+    );
+
+  opacity:0;
+  transform:translateY(20px);
+
+  transition:
+    opacity .7s ease .3s,
+    transform .7s ease .3s;
+}
+
+.dhok-storage.show{
+  opacity:1;
+  transform:none;
+}
+
+
+.dhok-storage-icon{
+
+  width:46px;
+  height:46px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:50%;
+
+  color:var(--gold);
+
+  border:1px solid
+    rgba(252,162,0,.28);
+
+  background:
+    rgba(252,162,0,.08);
+
+  font-size:21px;
+}
+
+.dhok-storage-content h3{
+
+  margin:0 0 4px;
+
+  color:#FFF8F0;
+
+  font-size:
+    clamp(1rem,1.45vw,1.25rem);
+
+  line-height:1.35;
+
+  font-weight:700;
+}
+
+.dhok-storage-content p{
+
+  margin:0;
+
+  color:
+    rgba(255,245,236,.82);
+
+  font-size:
+    clamp(.75rem,1.05vw,.9rem);
+
+  line-height:1.6;
+}
+
+
+/* ==========================================================
+   TABLET RESPONSIVE
+========================================================== */
+
+@media(max-width:800px){
+
+  .dhok-howuse-top{
+
+    grid-template-columns:1fr;
+
+  }
+
+  .dhok-howuse-image{
+
+    min-height:310px;
+
+    padding:18px;
+  }
+
+  .dhok-howuse-image img{
+
+    max-width:45%;
+
+    max-height:285px;
+  }
+
+  .dhok-howuse-image::after{
+    display:none;
+  }
+
+}
+
+
+/* ==========================================================
+   MOBILE RESPONSIVE
+========================================================== */
+
+@media(max-width:600px){
+
+  .dhok-howuse{
+
+    padding:
+      20px
+      10px
+      42px;
+  }
+
+  .dhok-howuse-top{
+
+    grid-template-columns:1fr;
+
+    border-radius:15px;
+  }
+
+  .dhok-howuse-image{
+
+    min-height:
+      clamp(225px,62vw,285px);
+
+    padding:14px;
+  }
+
+  .dhok-howuse-image img{
+
+    max-width:43%;
+
+    max-height:250px;
+  }
+
+  .dhok-howuse-content{
+
+    padding:
+      22px 14px 20px;
+  }
+
+  .dhok-howuse-title{
+
+    font-size:2.05rem;
+  }
+
+  .dhok-howuse-subtitle{
+
+    font-size:.95rem;
+
+    margin-bottom:18px;
+  }
+
+  .dhok-step{
+
+    padding:0 4px;
+  }
+
+  .dhok-step:not(:last-child)::after{
+
+    height:72px;
+
+    top:4px;
+  }
+
+  .dhok-step-icon{
+
+    width:42px;
+    height:42px;
+
+    border-radius:10px;
+
+    font-size:20px;
+  }
+
+  .dhok-step-number{
+    font-size:.78rem;
+  }
+
+  .dhok-step-title{
+    font-size:.82rem;
+  }
+
+  .dhok-cold-tip{
+
+    padding:10px 12px;
+
+    border-radius:12px;
+
+    font-size:.82rem;
+  }
+
+  .dhok-cold-icon{
+
+    flex:0 0 22px;
+
+    width:22px;
+    height:22px;
+  }
+
+  .dhok-howuse-note{
+
+    font-size:.92rem;
+  }
+
+  .dhok-storage{
+
+    grid-template-columns:auto 1fr;
+
+    gap:12px;
+
+    padding:14px;
+
+    border-radius:12px;
+  }
+
+  .dhok-storage-icon{
+
+    width:42px;
+    height:42px;
+
+    font-size:18px;
+  }
+
+  .dhok-storage-content h3{
+    font-size:1.05rem;
+  }
+
+  .dhok-storage-content p{
+    font-size:.8rem;
+    line-height:1.55;
+  }
+
+}
+
+
+/* ==========================================================
+   SMALL MOBILE RESPONSIVE
+========================================================== */
+
+@media(max-width:360px){
+
+  .dhok-howuse-image{
+
+    min-height:210px;
+  }
+
+  .dhok-howuse-image img{
+
+    max-width:42%;
+
+    max-height:220px;
+  }
+
+  .dhok-howuse-title{
+    font-size:1.8rem;
+  }
+
+  .dhok-step-title{
+    font-size:.75rem;
+  }
+
+}
+
+
+/* ==========================================================
+   REDUCED MOTION
+========================================================== */
+
+@media(prefers-reduced-motion:reduce){
+
+  .dhok-howuse-top,
+  .dhok-storage{
+
+    opacity:1!important;
+    transform:none!important;
+    transition:none!important;
+  }
+
+  .dhok-howuse-image img{
+
+    animation:none!important;
+  }
+
+}
+
+
+/* Touch */
+
+@media(hover:none){
+
+  .dhok-howuse-top:hover
+  .dhok-howuse-image img{
+
+    transform:none;
+  }
+
+}
+
+/* ===== DHOK BANGLA HEADLINE ===== */
+.dhok-family-headline{
+  width:100%;
+  padding:40px 20px; 
+  box-sizing:border-box;
+  text-align:center;
+  overflow:hidden;
+  
+  /* Animated Gradient Background */
+  background: linear-gradient(-45deg, #FBF6EF, #FFF8EC, #F9EFE2, #FAF0E6);
+  background-size: 400% 400%;
+  animation: dhokBgAnimation 12s ease infinite;
+}
+
+/* Background Animation Keyframes */
+@keyframes dhokBgAnimation {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.dhok-family-headline .dhok-headline-text{
+  margin:0 auto;
+  max-width:900px;
+
+  font-family:"Bangla Headline","Noto Serif Bengali","Noto Sans Bengali",serif;
+  font-size:clamp(26px,4vw,48px);
+  font-weight:700;
+  line-height:1.45;
+  letter-spacing:-.5px;
+
+  color:#3A1404;
+
+  text-wrap:balance;
+}
+
+/* Stylish highlight */
+.dhok-family-headline .dhok-headline-highlight{
+  position:relative;
+  display:inline-block;
+  color:#FD3C01;
+  white-space:nowrap;
+}
+
+.dhok-family-headline .dhok-headline-highlight::after{
+  content:"";
+  position:absolute;
+  left:5%;
+  right:5%;
+  bottom:-4px;
+  height:3px;
+
+  background:linear-gradient(
+    90deg,
+    transparent,
+    #FCA200,
+    transparent
+  );
+
+  border-radius:50%;
+}
+
+
+/* ===== TABLET ===== */
+@media(max-width:768px){
+
+  .dhok-family-headline{
+    padding:28px 18px;
+  }
+
+  .dhok-family-headline .dhok-headline-text{
+    font-size:32px;
+    line-height:1.5;
+  }
+
+}
+
+
+/* ===== MOBILE ===== */
+@media(max-width:480px){
+
+  .dhok-family-headline{
+    padding:24px 15px;
+  }
+
+  .dhok-family-headline .dhok-headline-text{
+    font-size:25px;
+    line-height:1.55;
+    letter-spacing:0;
+  }
+
+  .dhok-family-headline .dhok-headline-highlight::after{
+    bottom:-2px;
+    height:2px;
+  }
+
+}

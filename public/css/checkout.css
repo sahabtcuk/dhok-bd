@@ -1,0 +1,794 @@
+/* ==========================================================
+   DHOK — CHECKOUT SECTION, FOOTER & CONFIRMATION MODAL
+   ========================================================== */
+
+.dhok-checkout-outer {
+  background-color: #EFFEFF45;
+  padding: 20px 16px 40px;
+  font-family: "Anek Bangla", "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  color: #1A1E23;
+}
+
+.dhok-checkout-outer *,
+.dhok-checkout-outer *::before,
+.dhok-checkout-outer *::after {
+  box-sizing: border-box;
+}
+
+.dhok-checkout-frame-red {
+  max-width: 1140px;
+  margin: 0 auto;
+  border: 4px solid #F64415;
+  border-radius: 12px;
+  padding: 10px;
+  background: transparent;
+}
+
+.dhok-checkout-frame-orange {
+  border: 4px solid #FF9508;
+  border-radius: 15px;
+  background-color: #FFFFFF;
+  padding: 28px 28px 32px;
+  box-shadow: 0 12px 32px rgba(246, 68, 21, 0.08);
+}
+
+.dhok-checkout-banner {
+  text-align: center;
+  font-family: "Anek Bangla", "Hind Siliguri", sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #000000;
+  margin: 0 0 24px;
+  line-height: 1.35;
+}
+
+/* Product Selector Section */
+.dhok-section-heading {
+  font-family: "Anek Bangla", "Hind Siliguri", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1A1E23;
+  margin: 0 0 14px;
+}
+
+.dhok-product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.dhok-product-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 14px 14px;
+  background-color: #FFEDC47D;
+  border: 2px solid rgba(249, 212, 174, 0.45);
+  border-radius: 15px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  user-select: none;
+}
+
+.dhok-product-card:hover {
+  border-color: #FF9508;
+}
+
+.dhok-product-card.is-selected {
+  border-color: #F64415;
+  background-color: #FFF4DC;
+  box-shadow: 0 6px 18px rgba(246, 68, 21, 0.12);
+}
+
+.dhok-save-badge {
+  position: absolute;
+  top: -11px;
+  left: 14px;
+  background: linear-gradient(135deg, #F64415, #FF7A00);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.2px;
+  box-shadow: 0 3px 8px rgba(246, 68, 21, 0.28);
+}
+
+.dhok-prod-checkbox {
+  width: 20px;
+  height: 20px;
+  accent-color: #F64415;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.dhok-prod-thumb {
+  width: 62px;
+  height: 62px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  flex-shrink: 0;
+}
+
+.dhok-prod-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.dhok-prod-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1A1E23;
+  line-height: 1.35;
+  margin-bottom: 6px;
+}
+
+.dhok-prod-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dhok-qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  background: #FFFFFF;
+  border: 1px solid #E2D5C3;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.dhok-qty-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: #FFF7EB;
+  color: #24140A;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease;
+}
+
+.dhok-qty-btn:hover {
+  background: #FFE2BD;
+}
+
+.dhok-qty-input {
+  width: 34px;
+  height: 28px;
+  border: none;
+  border-left: 1px solid #E2D5C3;
+  border-right: 1px solid #E2D5C3;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1A1E23;
+  background: #FFFFFF;
+  -moz-appearance: textfield;
+}
+
+.dhok-qty-input::-webkit-outer-spin-button,
+.dhok-qty-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.dhok-prod-price {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.dhok-price-old {
+  font-size: 13px;
+  color: #8F7B66;
+  text-decoration: line-through;
+}
+
+.dhok-price-now {
+  font-size: 16px;
+  font-weight: 800;
+  color: #C11054;
+}
+
+/* Two-column checkout layout */
+.dhok-checkout-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.dhok-panel {
+  background: #FFFFFF;
+}
+
+.dhok-field-group {
+  margin-bottom: 16px;
+}
+
+.dhok-field-label {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: #000000;
+  margin-bottom: 6px;
+}
+
+.dhok-required {
+  color: #D92027;
+  margin-left: 2px;
+}
+
+.dhok-input {
+  width: 100%;
+  padding: 12px 14px;
+  font-family: "Anek Bangla", "Hind Siliguri", sans-serif;
+  font-size: 15px;
+  color: #1A1E23;
+  background: #FFFFFF;
+  border: 1.5px solid #D9DCE1;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dhok-input:focus {
+  border-color: #F64415;
+  box-shadow: 0 0 0 3px rgba(246, 68, 21, 0.12);
+}
+
+.dhok-input.is-invalid {
+  border-color: #D92027;
+  box-shadow: 0 0 0 3px rgba(217, 32, 39, 0.12);
+}
+
+.dhok-field-error {
+  font-size: 13px;
+  color: #D92027;
+  margin-top: 4px;
+  min-height: 18px;
+}
+
+.dhok-country-static {
+  padding: 11px 14px;
+  background: #F8F9FA;
+  border: 1.5px solid #E5E7EB;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #374151;
+}
+
+/* Shipping box */
+.dhok-shipping-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.dhok-shipping-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1.5px solid #E2E5EA;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #FFFFFF;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.dhok-shipping-option:hover {
+  border-color: #FF9508;
+}
+
+.dhok-shipping-option.is-selected {
+  border-color: #F64415;
+  background: #FFF9F2;
+}
+
+.dhok-shipping-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1A1E23;
+}
+
+.dhok-shipping-left input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #F64415;
+  margin: 0;
+  cursor: pointer;
+}
+
+.dhok-shipping-cost {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1A1E23;
+  white-space: nowrap;
+}
+
+/* Order Summary Panel */
+.dhok-order-summary {
+  background: #FCFCFD;
+  border: 1.5px solid #E6E8EC;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.dhok-summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.dhok-summary-table th,
+.dhok-summary-table td {
+  padding: 11px 4px;
+  border-bottom: 1px dashed #DFE3E8;
+  vertical-align: middle;
+}
+
+.dhok-summary-table thead th {
+  font-size: 14px;
+  font-weight: 700;
+  color: #5C6672;
+  text-align: left;
+  border-bottom: 1.5px solid #DFE3E8;
+  padding-top: 0;
+}
+
+.dhok-summary-table th:last-child,
+.dhok-summary-table td:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.dhok-summary-item-name {
+  font-weight: 600;
+  color: #1A1E23;
+  line-height: 1.35;
+}
+
+.dhok-summary-item-qty {
+  font-weight: 700;
+  color: #F64415;
+  margin-left: 4px;
+}
+
+.dhok-summary-savings {
+  color: #15803D;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dhok-summary-total-row th,
+.dhok-summary-total-row td {
+  border-bottom: none;
+  padding-top: 14px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #1A1E23;
+}
+
+/* Payment Box */
+.dhok-payment-box {
+  margin-top: 16px;
+  background: #F6F7F9;
+  border: 1px solid #E2E5EA;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.dhok-payment-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1A1E23;
+}
+
+.dhok-payment-title input[type="radio"] {
+  accent-color: #C11054;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+}
+
+.dhok-payment-desc {
+  margin: 8px 0 0 25px;
+  font-size: 14px;
+  color: #4B5563;
+  background: #FFFFFF;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #E5E7EB;
+}
+
+/* Submit Button */
+.dhok-submit-btn {
+  width: 100%;
+  margin-top: 18px;
+  padding: 15px 22px;
+  background-color: #C11054;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  font-family: "Anek Bangla", "Hind Siliguri", sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 8px 20px rgba(193, 16, 84, 0.28);
+  transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dhok-submit-btn:hover:not(:disabled) {
+  background-color: #A10B45;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(193, 16, 84, 0.36);
+}
+
+.dhok-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.dhok-form-alert {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  display: none;
+}
+
+.dhok-form-alert.is-error {
+  display: block;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: #B91C1C;
+}
+
+/* ==========================================================
+   FOOTER (Matches original Elementor 3b40d27)
+   ========================================================== */
+.dhok-footer {
+  margin-top: 50px;
+  padding: 16px 20px 44px;
+  text-align: center;
+  background: #FFFFFF;
+}
+
+.dhok-footer-follow {
+  font-family: "Inter", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #F14516;
+  margin: 0 0 18px;
+}
+
+.dhok-social-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.dhok-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #F14516;
+  border-radius: 6px;
+  color: #F14516;
+  text-decoration: none;
+  transition: border-color 0.25s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.dhok-social-link svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.dhok-social-link:hover {
+  border-color: #999999;
+  transform: translateY(-2px);
+}
+
+.dhok-footer-divider {
+  width: 40%;
+  max-width: 480px;
+  height: 1px;
+  background-color: #DEE0E3;
+  margin: 0 auto 20px;
+}
+
+.dhok-policy-links {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.dhok-policy-links a {
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+  color: #566376;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.dhok-policy-links a:hover {
+  color: #1A1E23;
+}
+
+.dhok-copyright {
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #869498;
+  margin: 0;
+}
+
+/* ==========================================================
+   ORDER CONFIRMATION RECEIPT MODAL
+   ========================================================== */
+.dhok-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 12, 6, 0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.dhok-modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.dhok-modal-card {
+  width: 100%;
+  max-width: 520px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #FFFFFF;
+  border-radius: 18px;
+  padding: 28px 24px 24px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  font-family: "Anek Bangla", "Hind Siliguri", sans-serif;
+  transform: translateY(16px) scale(0.98);
+  transition: transform 0.25s ease;
+}
+
+.dhok-modal-backdrop.is-open .dhok-modal-card {
+  transform: translateY(0) scale(1);
+}
+
+.dhok-modal-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #DCFCE7;
+  color: #15803D;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.dhok-modal-title {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 800;
+  color: #1A1E23;
+  margin: 0 0 6px;
+}
+
+.dhok-modal-sub {
+  text-align: center;
+  font-size: 15px;
+  color: #5C6672;
+  margin: 0 0 18px;
+}
+
+.dhok-order-id-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #FFF6EB;
+  border: 1px dashed #FF9508;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+}
+
+.dhok-order-id-code {
+  font-family: "Inter", monospace;
+  font-size: 15px;
+  font-weight: 700;
+  color: #B82303;
+}
+
+.dhok-copy-btn {
+  border: 1px solid #F64415;
+  background: #FFFFFF;
+  color: #F64415;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dhok-copy-btn:hover {
+  background: #F64415;
+  color: #FFFFFF;
+}
+
+.dhok-receipt-details {
+  background: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #374151;
+}
+
+.dhok-receipt-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.dhok-receipt-row.is-total {
+  border-top: 1px solid #D1D5DB;
+  margin-top: 8px;
+  padding-top: 10px;
+  font-size: 17px;
+  font-weight: 800;
+  color: #C11054;
+}
+
+.dhok-modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.dhok-modal-btn-primary {
+  flex: 1;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 10px;
+  background: #C11054;
+  color: #FFFFFF;
+  font-family: "Anek Bangla", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dhok-modal-btn-secondary {
+  padding: 12px 16px;
+  border: 1.5px solid #D1D5DB;
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: #374151;
+  font-family: "Anek Bangla", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ==========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================== */
+@media (max-width: 900px) {
+  .dhok-checkout-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .dhok-checkout-outer {
+    padding: 14px 8px 28px;
+  }
+
+  .dhok-checkout-frame-red {
+    border-width: 10px 3px 3px 3px;
+    border-radius: 6px;
+    padding: 6px;
+  }
+
+  .dhok-checkout-frame-orange {
+    border-width: 5px;
+    border-radius: 15px;
+    padding: 18px 14px 22px;
+  }
+
+  .dhok-checkout-banner {
+    font-size: 18px;
+    margin-bottom: 18px;
+  }
+
+  .dhok-product-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .dhok-prod-thumb {
+    width: 56px;
+    height: 56px;
+  }
+
+  .dhok-footer-follow {
+    font-size: 13px;
+  }
+
+  .dhok-social-row {
+    gap: 18px;
+  }
+
+  .dhok-social-link {
+    width: 36px;
+    height: 36px;
+  }
+
+  .dhok-social-link svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .dhok-policy-links {
+    gap: 20px;
+  }
+
+  .dhok-policy-links a,
+  .dhok-copyright {
+    font-size: 13px;
+  }
+}
